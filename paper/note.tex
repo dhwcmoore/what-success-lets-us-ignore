@@ -7,6 +7,7 @@
 \date{}
 \begin{document}
 \maketitle
+\begin{center}\small Copyright \textcopyright{} 2026 Duston Moore\end{center}
 
 \begin{abstract}
 A successful procedure can leave a known distinction idle. Whether that
@@ -32,11 +33,12 @@ routes need not be independent with respect to every possible source of error.
 The wider concern is what happens when we treat cases alike for a purpose.
 A distinction can disappear through failure to observe it, through a choice
 about what to represent, or through a rule that gives it no weight even when
-it is represented. The last possibility is central here. A full breakdown can
-sit beside a score, while a decision based solely on that score gives the
-breakdown no role. Calling the distinction ignored in this sense describes
-its role in the decision. Establishing that someone knowingly refused to
-give it standing calls for evidence about the practice.
+it is represented. The last possibility is central here. The synthetic comparisons make
+the full breakdown available by design. A decision based solely on the
+score gives that breakdown no role. The check establishes what the rule
+uses. Whether people in an actual practice saw the distinction, understood
+its significance, and deliberately gave it no standing calls for separate
+evidence.
 
 \section{Stipulation, assumption and judgement}
 
@@ -55,8 +57,13 @@ with the declared cases.
 
 A split shows why the result alone leaves the wider question open. Several
 restrictions could remove the split, with different grounds for accepting
-each restriction. Sometimes the deployment context changes the question
-itself, as when a new sampling rule changes what error probability means.
+each restriction. A condition such as a speed limit restricts the admissible cases.
+A sampling rule instead helps specify the wider question: a uniform draw
+and a weighted draw ask about different error probabilities on the same
+error patterns. The checker takes the question as given. Using uniform-draw
+error probability as a measure of dependability needs grounds in how the
+system will be used. The fact that the score settles that question supplies
+no such ground on its own.
 A decision can also expressly adopt the criterion as its sole basis. The
 formal check can show which distinctions such a decision leaves idle. The
 analyst must establish what the decision is supposed to answer, which
@@ -124,6 +131,17 @@ the error probability is $(r+2i)/105$, where $r+i=5$. The two extreme
 profiles give $5/105$ and $10/105$. The change in deployment weights changes
 the question about expected error. An empirical score on a sample would
 require a separate inference about population performance.
+
+The check itself relies on an abstraction. It records counts by item type,
+so swapping a missed item for a correctly answered item of the same type
+leaves the represented case identical. Uniform weights and weights that
+are constant within each type justify this abstraction for the respective
+questions above. If two routine items have different weights, moving an
+error from one to the other can change the weighted error probability
+while both counts stay fixed. A model that records individual error
+locations can express this distinction. A determination within the declared
+space therefore leaves a further question for the analyst: whether that
+space preserves the distinctions the intended judgement depends on.
 
 \section{Applying the distinction to our own benchmark}
 
