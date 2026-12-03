@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\title{What Success Lets Us Ignore}
+\author{Duston Moore}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A successful procedure can leave a known distinction idle. Whether that
+abstraction is adequate depends on what the success is taken to establish.
+Three worked comparisons use synthetic cases to separate the equivalence
+stipulated by a procedure, the assumptions that allow it to support a wider
+judgement, and the decision to give a distinction standing. The accompanying
+program checks each declared finite class using the extracted checker from
+Checked Answerability. The analyst evaluates the adequacy of the criterion and
+the assumptions in the practice where they are used.
+\end{abstract}
+
+\section{A distinction can be available and idle}
+
+The starting point is an observation about withdrawal evidence. In the ledger
+case L05 from Checked Answerability, a direct confirmation and an arithmetic
+route can each support a finding of withdrawal under the declared rules. When
+both routes are available, withholding one can preserve the warranted verdict.
+When the other route is missing, what can be established can depend on the
+remaining one. The redundancy is relative to what else is present. The two
+routes need not be independent with respect to every possible source of error.
+
+The wider concern is what happens when we treat cases alike for a purpose.
+A distinction can disappear through failure to observe it, through a choice
+about what to represent, or through a rule that gives it no weight even when
+it is represented. The last possibility is central here. A full breakdown can
+sit beside a score, while a decision based solely on that score gives the
+breakdown no role. Calling the distinction ignored in this sense describes
+its role in the decision. Establishing that someone knowingly refused to
+give it standing calls for evidence about the practice.
+
+\section{Stipulation, assumption and judgement}
+
+Let $C$ be a criterion on a declared space $X$, and let $Q$ be a wider
+question. The criterion stipulates an equivalence by assigning the same
+result to some cases. An assumption $A$ limits the admissible cases. For a
+result $c$, the relevant class is
+\[
+             X_{c,A}=\{x\in X:C(x)=c\ \text{and}\ A(x)\}.
+\]
+The result settles $Q$ under $A$ when this class is nonempty and $Q$ is
+constant there. A pair in the class with different answers is enough to show
+underdetermination. Establishing determination calls for coverage of the
+declared class or a general argument. An empty class represents inconsistency
+with the declared cases.
+
+A split shows why the result alone leaves the wider question open. Several
+restrictions could remove the split, with different grounds for accepting
+each restriction. Sometimes the deployment context changes the question
+itself, as when a new sampling rule changes what error probability means.
+A decision can also expressly adopt the criterion as its sole basis. The
+formal check can show which distinctions such a decision leaves idle. The
+analyst must establish what the decision is supposed to answer, which
+assumptions have independent support, and where the distinction has been
+given or denied standing.
+
+\section{Sampled motion}
+
+At times 0 and 4 an object is recorded at position 0. The declared finite
+class contains piecewise linear paths with midpoint positions from $-3$ to
+$3$ in integer steps. All paths share the observed endpoints. A stationary
+path and an excursion have the same observations. Some paths leave the
+interval $[-2,2]$, and some stay within it.
+
+Suppose the speed is at most one unit per unit time. This excludes the paths
+with midpoints $-3$ and $3$. The retained paths all stay within the interval,
+and they still disagree on whether the object remained stationary. A
+continuous argument independently establishes the scope of the bound.
+For a path starting and ending at $x_0$, with $|x(t)-x(s)|\le v|t-s|$ on
+$[0,T]$, the constraints from the two endpoints give
+\[
+     |x(t)-x_0|\le v\min(t,T-t)\le vT/2.
+\]
+A piecewise linear path with slopes $v$ and $-v$ attains the bound.
+For $v>0$ the stationary path and that excursion both meet the conditions.
+The observations settle equality at the sampled times. The speed assumption
+supports confinement. Remaining at the position throughout is a different
+claim. The OCaml check covers the seven declared paths. The argument above
+covers arbitrary trajectories obeying the stated Lipschitz bound.
+
+\section{Prediction and access to the outcome}
+
+All four constructed cases record the same positive prediction and positive
+outcome. In each, the public announcement occurs at time 3. The pairs
+(fixation time, earliest access time) are $(1,2)$, $(2,1)$, $(4,1)$ and
+$(1,3)$. The distinction is whether the outcome was available to the
+predictor when the statement was fixed. The two first cases both precede the
+announcement and differ on that question.
+
+If independently warranted information places earliest access at or after
+the announcement and fixation before it, the retained case does establish
+that the outcome was unavailable at fixation. An archive rule admitting
+only statements fixed at time 0 leaves no cases. The check reports this
+separately. Even a correct prediction fixed without access establishes
+neither a general predictive skill nor the provenance of the reasoning.
+The constructed comparison isolates one condition under which a match
+acquires a different evidential significance.
+
+\section{Evaluation and an exact control}
+
+A finite population has 95 routine items and five items on which the correct
+response recognises insufficient evidence. Two systems each get 95 items
+right. One misses five routine items. The other misses all five
+insufficient-evidence items. The stipulated criterion counts each miss
+equally. Correctness on all insufficient-evidence items differs.
+
+Under a uniform draw from this fully enumerated population, every five-error
+pattern gives error probability $5/100$. This is a justified abstraction for
+that particular question. The six profiles in the program represent every
+possible count of errors on the five insufficient-evidence items. Locations
+within each item type make no difference to either draw considered here
+because all items of the same type have the same weight. When each
+insufficient-evidence item receives twice the weight of a routine item,
+the error probability is $(r+2i)/105$, where $r+i=5$. The two extreme
+profiles give $5/105$ and $10/105$. The change in deployment weights changes
+the question about expected error. An empirical score on a sample would
+require a separate inference about population performance.
+
+\section{Applying the distinction to our own benchmark}
+
+In the reported Checked Answerability ledger run, both models matched the
+checker on all 72 items across the two prompt conditions and the two strata.
+The agreement concerns verdicts under the supplied observation rules and
+settled readings. A comparison of verdicts gives no standing to whether
+the models used the same route as the checker. That is appropriate for
+measuring agreement. Any further inference to sameness of reasoning would
+need further evidence. At the same time, the benchmark reports unsupported
+answers and unnecessary abstentions separately. Here the evaluation
+explicitly gives a distinction standing that overall accuracy alone could
+leave idle.
+
+The question the comparisons leave with the analyst is whether the declared
+success is adequate for the judgement actually being made. An implementable
+answerable question can clarify what has been excluded. Its adequacy still
+depends on whether it expresses the question the practice needs to answer.
+
+\section*{Source and reproducibility}
+
+The companion repository runs the comparisons with \texttt{make check}.
+It uses the unmodified extracted checker from the
+\href{https://github.com/dhwcmoore/checked-answerability/tree/75c6b4046242c42b162416ab2bb8566ed68d80a2}{pinned Checked Answerability revision}.
+See its \texttt{experiments/LEDGER.md} for L05 and the ledger evaluation.
+The generic metatheory is in \texttt{theories/Answerability.v}. The program
+checks the declared OCaml enumerations and compares the outputs with the
+expected statuses. The note supplies the separate arguments about range,
+coverage and adequacy.
+\end{document}
